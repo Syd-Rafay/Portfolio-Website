@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<!--
+  =============================================================
+  RAFAY SHEHZAD SYED — PERSONAL PORTFOLIO
+  Pure HTML5 + CSS3. No JavaScript, no frameworks.
+
+  STRUCTURE OVERVIEW
+  ──────────────────
+  Each page section lives in its own <section id="…"> so that
+  navbar anchor links (<a href="#about">) jump directly to it.
+  The hamburger menu works via a hidden <input type="checkbox">
+  whose :checked state drives the nav panel open — no JS needed.
+  =============================================================
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafay Shehzad Syed | Electrical Engineering Undergraduate</title>
+    <meta name="description" content="Portfolio of Rafay Shehzad Syed — Electrical Engineering undergraduate at NUST, embedded systems builder, Python developer, and Manim content creator.">
+
+    <!-- Google Fonts: Space Grotesk for headings (technical, modern), Inter for body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================================================================
+     NAVIGATION
+     position: fixed keeps it pinned while scrolling.
+     The hidden checkbox + label = CSS-only hamburger for mobile.
+================================================================ -->
+<header class="navbar" role="banner">
+    <div class="navbar__inner">
+
+        <!-- Logo / brand mark — links back to top of page -->
+        <a href="#home" class="navbar__logo" aria-label="Rafay Shehzad Syed — back to top">
+            Rafay<span class="navbar__logo-dot">.</span>
+        </a>
+
+        <!-- Accessible hamburger menu button — keyboard-focusable and announces state -->
+        <button id="nav-toggle" class="navbar__toggle-button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navbar-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Main navigation links — every href matches a section id below -->
+        <nav class="navbar__nav" id="navbar-menu" aria-label="Main navigation">
+            <ul class="navbar__list" role="list">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+
+<!-- ================================================================
+     HERO SECTION  (#home)
+     Two-column flex layout: text left, profile card right.
+     Animated blobs live inside .hero__bg and sit behind the content
+     via z-index, so they never intercept pointer events.
+================================================================ -->
+<section id="home" class="hero" aria-label="Introduction">
+
+    <!-- Decorative animated background — purely visual, hidden from screen readers -->
+    <div class="hero__bg" aria-hidden="true">
+        <div class="blob blob--1"></div>
+        <div class="blob blob--2"></div>
+        <div class="blob blob--3"></div>
+    </div>
+
+    <div class="hero__container">
+
+        <!-- ── Left column: text content ── -->
+        <div class="hero__left">
+
+            <p class="hero__eyebrow">Hello, I'm</p>
+
+            <h1 class="hero__name">
+                Rafay Shehzad<br>
+                <span class="hero__name-accent">Syed</span>
+            </h1>
+
+            <p class="hero__subtitle">Electrical Engineering Undergraduate</p>
+
+            <p class="hero__tagline">
+                Embedded Systems&nbsp;·&nbsp;Python Developer&nbsp;·&nbsp;Technical Content Creator
+            </p>
+
+            <!-- CTA buttons -->
+            <div class="hero__actions">
+                <a href="#projects" class="btn btn--primary">View Projects</a>
+                <!--
+                    Replace href with the real path to your CV PDF.
+                    download="Rafay_Shehzad_Syed_CV.pdf" triggers a file download.
+                    target="_blank" opens it in a new tab as a fallback.
+                -->
+                <a href="Rafay Shehzad Syed- CV updated copy.pdf" class="btn btn--outline" target="_blank" rel="noopener" download="Rafay_Shehzad_Syed_CV.pdf">
+                    Download CV
+                </a>
+            </div>
+
+            <!-- Social icon links — replace # with your actual URLs -->
+            <div class="hero__socials" aria-label="Social media links">
+                <a href="https://github.com/Syd-Rafay/Manim-Integration-Code" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                    <!-- Inline SVG avoids extra HTTP requests and allows CSS colour control -->
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.341-3.369-1.341-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/syd-rafay" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <a href="https://www.youtube.com/@integramatics" target="_blank" rel="noopener noreferrer" aria-label="YouTube channel">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+                <a href="mailto:rafaysyed0014@gmail.com" aria-label="Send email to Rafay">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- ── Right column: profile card ── -->
+        <div class="hero__right">
+            <div class="profile-card" aria-hidden="true">
+                <!--
+                    Place your photo as profile.png in the same folder.
+                    The spinning ring border is done entirely in CSS
+                    using ::before / ::after pseudo-elements.
+                -->
+                <img
+                    src="profile.png"
+                    alt="Portrait of Rafay Shehzad Syed"
+                    class="profile-card__img"
+                    loading="eager"
+                >
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================================================================
+     ABOUT SECTION  (#about)
+================================================================ -->
+<section id="about" class="section about" aria-labelledby="about-heading">
+    <div class="section__header">
+        <p class="section__eyebrow">Who I am</p>
+        <h2 class="section__title" id="about-heading">About Me</h2>
+    </div>
+
+    <div class="about__body">
+        <p class="about__text">
+            I'm an Electrical Engineering undergraduate at the Military College of
+            Signals, National University of Sciences and Technology (NUST), with a
+            deep interest in embedded systems, automation, and Python programming.
+            Alongside my coursework, I create educational content that turns
+            technical ideas into clear, visual explanations — most notably through
+            mathematical animations built with Manim. I've also spent time building
+            hands-on Arduino projects, from automated hardware systems to digital
+            logic displays. What drives me is the intersection of engineering and
+            software: taking abstract concepts and turning them into practical,
+            educational technology that other people can learn from and use.
+        </p>
+
+        <!-- Quick stats row — a compact, scannable summary for recruiters -->
+        <div class="about__stats" aria-label="Quick stats">
+            <div class="about__stat">
+                <span class="about__stat-value">3.98</span>
+                <span class="about__stat-label">CGPA / 4.00</span>
+            </div>
+            <div class="about__stat">
+                <span class="about__stat-value">4+</span>
+                <span class="about__stat-label">Projects Built</span>
+            </div>
+            <div class="about__stat">
+                <span class="about__stat-value">2028</span>
+                <span class="about__stat-label">Expected Grad</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     EDUCATION SECTION  (#education)
+================================================================ -->
+<section id="education" class="section education" aria-labelledby="education-heading">
+    <div class="section__header">
+        <p class="section__eyebrow">Academic background</p>
+        <h2 class="section__title" id="education-heading">Education</h2>
+    </div>
+
+    <div class="education__grid">
+
+        <!-- Card 1: University -->
+        <article class="card education-card">
+            <div class="education-card__accent" aria-hidden="true"></div>
+            <p class="education-card__years">2024 — 2028</p>
+            <h3 class="education-card__degree">Bachelor of Electrical Engineering</h3>
+            <p class="education-card__school">Military College of Signals</p>
+            <p class="education-card__uni">National University of Sciences and Technology (NUST)</p>
+            <div class="education-card__result">
+                <span class="education-card__result-label">CGPA</span>
+                <span class="education-card__result-value">3.98 / 4.00</span>
+            </div>
+        </article>
+
+        <!-- Card 2: A Levels -->
+        <article class="card education-card">
+            <div class="education-card__accent" aria-hidden="true"></div>
+            <p class="education-card__years">A Levels</p>
+            <h3 class="education-card__degree">Mathematics, Physics, Chemistry</h3>
+            <p class="education-card__school">Pre-University Studies</p>
+            <p class="education-card__uni">&nbsp;</p><!-- spacer for alignment -->
+            <div class="education-card__result">
+                <span class="education-card__result-label">Grades</span>
+                <span class="education-card__result-value">A &nbsp;A &nbsp;A</span>
+            </div>
+        </article>
+
+        <!-- Card 3: IGCSE -->
+        <article class="card education-card">
+            <div class="education-card__accent" aria-hidden="true"></div>
+            <p class="education-card__years">IGCSE</p>
+            <h3 class="education-card__degree">Secondary Education</h3>
+            <p class="education-card__school">International General Certificate</p>
+            <p class="education-card__uni">&nbsp;</p>
+            <div class="education-card__result">
+                <span class="education-card__result-label">Results</span>
+                <span class="education-card__result-value">6 A* · 2 A</span>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+
+<!-- ================================================================
+     PROJECTS SECTION  (#projects)
+================================================================ -->
+<section id="projects" class="section projects" aria-labelledby="projects-heading">
+    <div class="section__header">
+        <p class="section__eyebrow">Things I've built</p>
+        <h2 class="section__title" id="projects-heading">Projects</h2>
+    </div>
+
+    <div class="projects__grid">
+
+        <!-- Project 1: Manim Animation -->
+        <article class="card project-card">
+            <!-- Gradient placeholder — replace with a real <img> when ready -->
+            <div class="project-card__thumb project-card__thumb--blue" aria-hidden="true">
+                <span class="project-card__thumb-icon">∫</span>
+            </div>
+            <div class="project-card__body">
+                <div class="project-card__tags">
+                    <span class="badge">Python</span>
+                    <span class="badge">Manim</span>
+                </div>
+                <h3 class="project-card__title">Educational Integration Animation</h3>
+                <p class="project-card__desc">
+                    Independently developed a comprehensive educational animation
+                    project on integration techniques using Python and Manim over
+                    three months. Presented at International Summer Math Exposition
+                    #04 and published on YouTube.
+                </p>
+                <div class="project-card__footer">
+                    <!-- Replace # with your real GitHub / YouTube links -->
+                    <a href="https://www.youtube.com/@integramatics" class="project-link" target="_blank" rel="noopener" aria-label="View Integration Animation project">
+                        View&nbsp;Project&nbsp;→
+                    </a>
+                </div>
+            </div>
+        </article>
+
+        <!-- Project 2: Automatic Gate -->
+        <article class="card project-card">
+            <div class="project-card__thumb project-card__thumb--teal" aria-hidden="true">
+                <span class="project-card__thumb-icon">⚙</span>
+            </div>
+            <div class="project-card__body">
+                <div class="project-card__tags">
+                    <span class="badge">Arduino</span>
+                    <span class="badge">Servo Motor</span>
+                    <span class="badge">IR Sensor</span>
+                    <span class="badge">LDR</span>
+                </div>
+                <h3 class="project-card__title">Arduino Automatic Gate System</h3>
+                <p class="project-card__desc">
+                    Built an automatic gate system using Arduino, IR sensors, a servo
+                    motor, and an LDR — combining sensing, control logic, and
+                    mechanical actuation into one working system.
+                </p>
+                <div class="project-card__footer">
+                    <a href="#" class="project-link" target="_blank" rel="noopener" aria-label="View Arduino Gate System project">
+                        View&nbsp;Project&nbsp;→
+                    </a>
+                </div>
+            </div>
+        </article>
+
+        <!-- Project 3: Smart Street Light -->
+        <article class="card project-card">
+            <div class="project-card__thumb project-card__thumb--purple" aria-hidden="true">
+                <span class="project-card__thumb-icon">☀</span>
+            </div>
+            <div class="project-card__body">
+                <div class="project-card__tags">
+                    <span class="badge">Arduino</span>
+                    <span class="badge">LDR</span>
+                </div>
+                <h3 class="project-card__title">Smart Street Light System</h3>
+                <p class="project-card__desc">
+                    Designed an automatic street lighting system using an LDR sensor
+                    to detect darkness and trigger lighting without manual switching.
+                </p>
+                <div class="project-card__footer">
+                    <a href="#" class="project-link" target="_blank" rel="noopener" aria-label="View Smart Street Light project">
+                        View&nbsp;Project&nbsp;→
+                    </a>
+                </div>
+            </div>
+        </article>
+
+        <!-- Project 4: Digital Name Display -->
+        <article class="card project-card">
+            <div class="project-card__thumb project-card__thumb--amber" aria-hidden="true">
+                <span class="project-card__thumb-icon">⬛</span>
+            </div>
+            <div class="project-card__body">
+                <div class="project-card__tags">
+                    <span class="badge">Digital Logic</span>
+                    <span class="badge">Embedded Systems</span>
+                </div>
+                <h3 class="project-card__title">Digital Name Display System</h3>
+                <p class="project-card__desc">
+                    Designed a digital display system that sequentially shows group
+                    member names across 8-bit displays with timed transitions,
+                    built on digital logic fundamentals.
+                </p>
+                <div class="project-card__footer">
+                    <a href="#" class="project-link" target="_blank" rel="noopener" aria-label="View Digital Name Display project">
+                        View&nbsp;Project&nbsp;→
+                    </a>
+                </div>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+
+<!-- ================================================================
+     SKILLS SECTION  (#skills)
+================================================================ -->
+<section id="skills" class="section skills" aria-labelledby="skills-heading">
+    <div class="section__header">
+        <p class="section__eyebrow">What I work with</p>
+        <h2 class="section__title" id="skills-heading">Skills</h2>
+    </div>
+
+    <div class="skills__grid">
+
+        <article class="card skills-card">
+            <!-- Small icon made with CSS only using ::before on the title -->
+            <h3 class="skills-card__title skills-card__title--code">Programming</h3>
+            <div class="skills-card__badges">
+                <span class="badge">Python</span>
+                <span class="badge">C++</span>
+                <span class="badge">Arduino</span>
+            </div>
+        </article>
+
+        <article class="card skills-card">
+            <h3 class="skills-card__title skills-card__title--circuit">Electronics</h3>
+            <div class="skills-card__badges">
+                <span class="badge">Embedded Systems</span>
+                <span class="badge">Digital Logic</span>
+                <span class="badge">IR Sensors</span>
+                <span class="badge">Servo Motors</span>
+            </div>
+        </article>
+
+        <article class="card skills-card">
+            <h3 class="skills-card__title skills-card__title--tools">Tools</h3>
+            <div class="skills-card__badges">
+                <span class="badge">Manim</span>
+                <span class="badge">DaVinci Resolve</span>
+                <span class="badge">Arduino IDE</span>
+                <span class="badge">AutoCAD</span>
+                <span class="badge">Microsoft Office</span>
+            </div>
+        </article>
+
+        <article class="card skills-card">
+            <h3 class="skills-card__title skills-card__title--soft">Soft Skills</h3>
+            <div class="skills-card__badges">
+                <span class="badge">Problem Solving</span>
+                <span class="badge">Communication</span>
+                <span class="badge">Teamwork</span>
+                <span class="badge">Self-learning</span>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+
+<!-- ================================================================
+     EXPERIENCE SECTION  (#experience)
+================================================================ -->
+<section id="experience" class="section experience" aria-labelledby="experience-heading">
+    <div class="section__header">
+        <p class="section__eyebrow">Where I've worked</p>
+        <h2 class="section__title" id="experience-heading">Experience</h2>
+    </div>
+
+    <!-- Single card with a left accent bar — easy to duplicate for future roles -->
+    <article class="card experience-card">
+        <div class="experience-card__bar" aria-hidden="true"></div>
+        <div class="experience-card__content">
+            <div class="experience-card__header">
+                <div>
+                    <h3 class="experience-card__title">Social Work Intern</h3>
+                    <p class="experience-card__org">Alkhidmat Foundation</p>
+                </div>
+                <span class="experience-card__badge">Internship</span>
+            </div>
+            <ul class="experience-card__list" aria-label="Responsibilities">
+                <li>Participated in community welfare activities</li>
+                <li>Worked in teams to support ongoing initiatives</li>
+                <li>Improved communication and collaboration skills</li>
+            </ul>
+        </div>
+    </article>
+</section>
+
+
+<!-- ================================================================
+     CONTACT SECTION  (#contact)
+     No <form> element — that requires a backend/service to process.
+     These are direct links (mailto, social, download) only.
+================================================================ -->
+<section id="contact" class="section contact" aria-labelledby="contact-heading">
+    <div class="section__header">
+        <p class="section__eyebrow">Let's get in touch</p>
+        <h2 class="section__title" id="contact-heading">Contact</h2>
+    </div>
+
+    <div class="contact__body">
+
+        <div class="contact__info">
+            <div class="contact__item">
+                <!-- Email icon (inline SVG) -->
+                <span class="contact__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                </span>
+                <div>
+                    <p class="contact__item-label">Email</p>
+                    <a href="mailto:rafaysyed0014@gmail.com" class="contact__item-value">rafaysyed0014@gmail.com</a>
+                </div>
+            </div>
+
+            <div class="contact__item">
+                <!-- Location pin (inline SVG) -->
+                <span class="contact__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </span>
+                <div>
+                    <p class="contact__item-label">Location</p>
+                    <p class="contact__item-value">Rawalpindi, Pakistan</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social / external links — replace # with real URLs -->
+        <div class="contact__links">
+            <a href="https://github.com/Syd-Rafay/Manim-Integration-Code" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+                GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/syd-rafay" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+                LinkedIn
+            </a>
+            <a href="https://www.youtube.com/@integramatics" target="_blank" rel="noopener noreferrer" class="btn btn--outline">
+                YouTube
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="footer" role="contentinfo">
+    <p class="footer__name">Designed &amp; Built by <strong>Rafay Shehzad Syed</strong></p>
+    <p class="footer__copy">&copy; 2026 &mdash; All rights reserved</p>
+</footer>
+
+</body>
+</html>

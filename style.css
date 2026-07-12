@@ -1,0 +1,1203 @@
+/* =================================================================
+   RAFAY SHEHZAD SYED — PORTFOLIO STYLESHEET
+   Pure CSS3 · No frameworks · No JavaScript
+   
+   TABLE OF CONTENTS
+   ─────────────────
+    1. Design Tokens (CSS Variables)
+    2. Global Reset & Base Styles
+    3. Typography Scale
+    4. Shared Components (cards, badges, buttons)
+    5. Navigation
+    6. Hero Section
+    7. Section Shared Rhythm
+    8. About Section
+    9. Education Section
+   10. Projects Section
+   11. Skills Section
+   12. Experience Section
+   13. Contact Section
+   14. Footer
+   15. Responsive — Tablet (≤ 900px)
+   16. Responsive — Mobile (≤ 520px)
+   17. Accessibility & Reduced Motion
+   ================================================================= */
+
+
+/* ─────────────────────────────────────────────────────────────────
+   1. DESIGN TOKENS
+   All colours, spacing, and radii live here as CSS custom properties
+   ("variables"). Changing one value here cascades through the whole
+   stylesheet automatically.
+───────────────────────────────────────────────────────────────── */
+:root {
+    /* Colour palette */
+    --clr-bg:          #07111e;          /* deepest background */
+    --clr-bg-2:        #0d1b2e;          /* slightly lighter bg for section contrast */
+    --clr-card:        rgba(15, 27, 48, 0.70); /* glassmorphism card surface */
+    --clr-card-hover:  rgba(20, 36, 62, 0.85);
+
+    --clr-accent:      #4f9dff;          /* primary blue accent */
+    --clr-accent-2:    #00d2ff;          /* lighter cyan accent for gradients */
+    --clr-accent-glow: rgba(79, 157, 255, 0.35);
+
+    --clr-text:        #f0f4ff;          /* near-white body text */
+    --clr-muted:       #8899b4;          /* secondary / subdued text */
+    --clr-border:      rgba(255, 255, 255, 0.08);
+    --clr-border-hover:rgba(79, 157, 255, 0.50);
+
+    /* Spacing scale (4 px base) */
+    --sp-xs:   0.5rem;    /*  8px */
+    --sp-sm:   0.75rem;   /* 12px */
+    --sp-md:   1.25rem;   /* 20px */
+    --sp-lg:   2rem;      /* 32px */
+    --sp-xl:   3rem;      /* 48px */
+    --sp-2xl:  5rem;      /* 80px */
+
+    /* Typography */
+    --font-head: "Space Grotesk", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+
+    /* Shape */
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 999px;
+
+    /* Shadows */
+    --shadow-card: 0 8px 40px rgba(0, 0, 0, 0.45);
+    --shadow-glow:  0 0 30px rgba(79, 157, 255, 0.25);
+
+    /* Transitions */
+    --ease: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Layout */
+    --max-w: 1160px;
+    --nav-h: 72px;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   2. GLOBAL RESET & BASE STYLES
+───────────────────────────────────────────────────────────────── */
+
+/* border-box makes every element's padding/border count INSIDE its
+   declared width, preventing nasty overflow surprises. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    /* Native smooth-scroll — makes anchor jumps feel polished */
+    scroll-behavior: smooth;
+    /* Offset for the fixed navbar so headings aren't hidden under it */
+    scroll-padding-top: calc(var(--nav-h) + 1rem);
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--clr-text);
+    background-color: var(--clr-bg);
+    /* Three-layer background: two radial blobs + a linear base */
+    background-image:
+        radial-gradient(ellipse 60% 50% at 10% 0%,   rgba(26,  61, 111, 0.55) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 45% at 90% 100%,  rgba(22,  36,  71, 0.60) 0%, transparent 65%),
+        linear-gradient(160deg, var(--clr-bg) 0%, var(--clr-bg-2) 100%);
+    background-attachment: fixed; /* parallax feel without JS */
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Headings use the display face; body text stays with Inter */
+h1, h2, h3, h4 {
+    font-family: var(--font-head);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Keyboard focus ring — critical for accessibility.
+   Only shows for keyboard users (not mouse clicks). */
+:focus-visible {
+    outline: 2px solid var(--clr-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   3. TYPOGRAPHY SCALE
+───────────────────────────────────────────────────────────────── */
+
+/* Fluid font sizes using clamp(min, preferred, max).
+   This means type scales smoothly between viewport widths without
+   requiring media queries for every breakpoint. */
+
+.text-hero  { font-size: clamp(2.4rem, 6vw, 4.5rem); }
+.text-h2    { font-size: clamp(1.7rem, 3.5vw, 2.2rem); }
+.text-h3    { font-size: clamp(1.1rem, 2vw, 1.2rem); }
+.text-body  { font-size: clamp(0.92rem, 1.5vw, 1.05rem); }
+.text-small { font-size: 0.85rem; }
+
+
+/* ─────────────────────────────────────────────────────────────────
+   4. SHARED COMPONENTS
+   Cards, badges, and buttons used across multiple sections.
+───────────────────────────────────────────────────────────────── */
+
+/* ── Card ── */
+.card {
+    background: var(--clr-card);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    padding: var(--sp-lg);
+    /* GPU-accelerated property: backdrop-filter is composited separately
+       from layout, so it doesn't trigger expensive repaints. */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-card);
+    transition:
+        transform var(--ease),
+        border-color var(--ease),
+        box-shadow var(--ease),
+        background var(--ease);
+    position: relative; /* for ::before pseudo-elements in children */
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--clr-border-hover);
+    box-shadow: var(--shadow-card), var(--shadow-glow);
+    background: var(--clr-card-hover);
+}
+
+/* ── Badge / chip ── */
+.badge {
+    display: inline-block;
+    background: rgba(79, 157, 255, 0.10);
+    color: var(--clr-accent);
+    border: 1px solid rgba(79, 157, 255, 0.30);
+    border-radius: var(--radius-pill);
+    padding: 0.25rem 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin: 0.2rem 0.25rem 0.2rem 0;
+    transition: background var(--ease), border-color var(--ease), color var(--ease);
+}
+
+.badge:hover {
+    background: rgba(79, 157, 255, 0.22);
+    border-color: var(--clr-accent);
+    color: #fff;
+}
+
+/* ── Buttons ── */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.8rem 1.8rem;
+    border-radius: var(--radius-pill);
+    transition:
+        transform var(--ease),
+        box-shadow var(--ease),
+        background var(--ease),
+        border-color var(--ease),
+        color var(--ease);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* Primary — gradient fill */
+.btn--primary {
+    background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent-2));
+    color: #fff;
+    border: none;
+    box-shadow: 0 6px 24px var(--clr-accent-glow);
+}
+
+.btn--primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 36px rgba(79, 157, 255, 0.50);
+}
+
+/* Outline — transparent with border */
+.btn--outline {
+    background: transparent;
+    color: var(--clr-text);
+    border: 1px solid var(--clr-border);
+}
+
+.btn--outline:hover {
+    transform: translateY(-3px);
+    border-color: var(--clr-accent);
+    color: var(--clr-accent);
+    background: rgba(79, 157, 255, 0.06);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   5. NAVIGATION
+   Fixed at the top, sits above everything (z-index: 1000).
+   Uses backdrop-filter for the frosted-glass effect.
+───────────────────────────────────────────────────────────────── */
+.navbar {
+    position: fixed;
+    inset: 0 0 auto 0;        /* top: 0, left: 0, right: 0 in one shorthand */
+    height: var(--nav-h);
+    z-index: 1000;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(7, 17, 30, 0.70);
+    border-bottom: 1px solid var(--clr-border);
+    transition: background var(--ease);
+}
+
+.navbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--max-w);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 var(--sp-lg);
+}
+
+/* ── Logo ── */
+.navbar__logo {
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--clr-text);
+    letter-spacing: -0.02em;
+}
+
+.navbar__logo-dot {
+    color: var(--clr-accent);
+}
+
+/* ── Navigation list ── */
+.navbar__list {
+    display: flex;
+    gap: var(--sp-lg);
+    align-items: center;
+}
+
+.navbar__list a {
+    color: var(--clr-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 2px;
+    transition: color var(--ease);
+}
+
+/* Animated underline on hover — a ::after pseudo-element that
+   grows from width: 0 to width: 100% on hover */
+.navbar__list a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: var(--clr-accent);
+    border-radius: var(--radius-pill);
+    transition: width var(--ease);
+}
+
+.navbar__list a:hover {
+    color: var(--clr-text);
+}
+
+.navbar__list a:hover::after {
+    width: 100%;
+}
+
+/* ── Hamburger toggle (CSS-only, mobile only) ── */
+
+/* The actual checkbox is hidden — only the <label> is visible */
+.navbar__toggle-input {
+    display: none;
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* The three-bar icon built from three <span> elements */
+.navbar__toggle-label {
+    display: none;                 /* shown via media query below */
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    transition: background var(--ease);
+}
+
+.navbar__toggle-label:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.navbar__toggle-label span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--clr-text);
+    transition: transform 0.3s, opacity 0.3s, width 0.3s;
+    transform-origin: center;
+}
+
+/* Animate the three bars into an × when menu is open */
+.navbar__toggle-input:checked + .navbar__toggle-label span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.navbar__toggle-input:checked + .navbar__toggle-label span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+.navbar__toggle-input:checked + .navbar__toggle-label span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   6. HERO SECTION
+───────────────────────────────────────────────────────────────── */
+
+/* Outer wrapper: fills the viewport, centres the inner grid */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: var(--nav-h) var(--sp-lg) var(--sp-2xl);
+    overflow: hidden;
+}
+
+/* ── Animated background blobs ── */
+.hero__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none; /* blobs must NOT block clicks on content above */
+    overflow: hidden;
+    z-index: 0;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.28;
+    animation: blobDrift 18s ease-in-out infinite;
+}
+
+.blob--1 {
+    width: 480px; height: 480px;
+    background: #2563eb;
+    top: -120px; left: -120px;
+}
+.blob--2 {
+    width: 360px; height: 360px;
+    background: #0ea5e9;
+    top: 35%; right: -80px;
+    animation-delay: -6s;
+    animation-duration: 22s;
+}
+.blob--3 {
+    width: 300px; height: 300px;
+    background: #6366f1;
+    bottom: -60px; left: 42%;
+    animation-delay: -12s;
+    animation-duration: 15s;
+}
+
+@keyframes blobDrift {
+    0%   { transform: translate(0,   0) scale(1); }
+    33%  { transform: translate(35px, -30px) scale(1.06); }
+    66%  { transform: translate(-20px, 20px) scale(0.97); }
+    100% { transform: translate(0,   0) scale(1); }
+}
+
+/* ── Hero inner layout: two columns ── */
+.hero__container {
+    position: relative;
+    z-index: 1;            /* sits above .hero__bg */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2xl);
+    max-width: var(--max-w);
+    width: 100%;
+    margin: 0 auto;
+}
+
+.hero__left  { flex: 1; min-width: 0; }  /* min-width:0 prevents flex blowout */
+.hero__right { flex: 0 0 auto; }
+
+/* ── Text content ── */
+.hero__eyebrow {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--clr-accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: var(--sp-sm);
+}
+
+.hero__name {
+    font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: var(--sp-md);
+}
+
+/* The last-name word gets the accent gradient */
+.hero__name-accent {
+    background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero__subtitle {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-weight: 500;
+    color: var(--clr-text);
+    margin-bottom: var(--sp-sm);
+}
+
+.hero__tagline {
+    font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+    color: var(--clr-muted);
+    line-height: 1.6;
+    max-width: 520px;
+    margin-bottom: var(--sp-lg);
+}
+
+/* CTA row */
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-sm);
+    margin-bottom: var(--sp-lg);
+}
+
+/* ── Social icons ── */
+.hero__socials {
+    display: flex;
+    gap: var(--sp-sm);
+}
+
+.hero__socials a {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--clr-border);
+    color: var(--clr-muted);
+    transition:
+        transform var(--ease),
+        background var(--ease),
+        border-color var(--ease),
+        color var(--ease),
+        box-shadow var(--ease);
+}
+
+.hero__socials a svg {
+    width: 20px;
+    height: 20px;
+}
+
+.hero__socials a:hover {
+    transform: translateY(-5px) scale(1.1);
+    background: var(--clr-accent);
+    border-color: var(--clr-accent);
+    color: #fff;
+    box-shadow: 0 8px 24px var(--clr-accent-glow);
+}
+
+/* ── Profile card ── */
+.profile-card {
+    position: relative;
+    width: 340px;
+    height: 420px;
+    border-radius: var(--radius-lg);
+    /* Glassmorphism surface */
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-card), 0 0 60px rgba(79, 157, 255, 0.12);
+    /* Gentle floating animation */
+    animation: floatCard 5s ease-in-out infinite;
+    overflow: hidden;
+}
+
+/* Spinning conic-gradient ring border — the signature visual element */
+.profile-card::before {
+    content: "";
+    position: absolute;
+    /* Must be larger than the card so the ring peeks out all the way around */
+    inset: -3px;
+    border-radius: calc(var(--radius-lg) + 3px);
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg 60deg,
+        var(--clr-accent) 60deg 120deg,
+        transparent 120deg 180deg,
+        var(--clr-accent-2) 180deg 240deg,
+        transparent 240deg 300deg,
+        var(--clr-accent) 300deg 360deg
+    );
+    animation: spinRing 8s linear infinite;
+    z-index: 0;
+}
+
+/* Solid inner mask so the spinning ring only shows at the edges */
+.profile-card::after {
+    content: "";
+    position: absolute;
+    inset: 3px;                   /* same as the gap you want */
+    background: #0d1b2e;
+    border-radius: calc(var(--radius-lg) - 1px);
+    z-index: 1;
+}
+
+.profile-card__img {
+    position: relative;
+    z-index: 2;                   /* sits above the mask */
+    width: 90%;
+    border-radius: calc(var(--radius-lg) - 6px);
+    object-fit: cover;
+}
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-14px); }
+}
+
+@keyframes spinRing {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   7. SECTION SHARED RHYTHM
+   Every <section class="section …"> inherits these rules, giving
+   every page section the same spacing and max-width automatically.
+───────────────────────────────────────────────────────────────── */
+.section {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: var(--sp-2xl) var(--sp-lg);
+}
+
+/* Section header block (eyebrow + title) */
+.section__header {
+    margin-bottom: var(--sp-xl);
+}
+
+.section__eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--clr-accent);
+    margin-bottom: var(--sp-xs);
+}
+
+.section__title {
+    font-size: clamp(1.7rem, 3.5vw, 2.2rem);
+    color: var(--clr-text);
+    letter-spacing: -0.02em;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   8. ABOUT SECTION
+───────────────────────────────────────────────────────────────── */
+.about__body {
+    max-width: 760px;
+}
+
+.about__text {
+    font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+    color: var(--clr-muted);
+    line-height: 1.85;
+    margin-bottom: var(--sp-xl);
+}
+
+/* Quick-stats row: three numbers at a glance */
+.about__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-lg);
+}
+
+.about__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.about__stat-value {
+    font-family: var(--font-head);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--clr-accent);
+    line-height: 1;
+}
+
+.about__stat-label {
+    font-size: 0.82rem;
+    color: var(--clr-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   9. EDUCATION SECTION
+───────────────────────────────────────────────────────────────── */
+.education__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--sp-md);
+}
+
+.education-card {
+    padding: var(--sp-lg);
+    /* Accent bar is a ::before pseudo-element on the card itself */
+}
+
+/* Top accent bar — a 3px coloured stripe at the card's top edge */
+.education-card__accent {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent-2));
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.education-card__years {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--clr-accent);
+    margin-bottom: var(--sp-xs);
+}
+
+.education-card__degree {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: var(--sp-xs);
+    color: var(--clr-text);
+}
+
+.education-card__school {
+    font-size: 0.92rem;
+    color: var(--clr-text);
+    margin-bottom: 2px;
+}
+
+.education-card__uni {
+    font-size: 0.85rem;
+    color: var(--clr-muted);
+    margin-bottom: var(--sp-md);
+    min-height: 1.2em;   /* keeps the card height consistent even with &nbsp; */
+}
+
+/* Result row at the card bottom */
+.education-card__result {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-top: 1px solid var(--clr-border);
+    padding-top: var(--sp-sm);
+    margin-top: auto;
+}
+
+.education-card__result-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--clr-muted);
+}
+
+.education-card__result-value {
+    font-family: var(--font-head);
+    font-weight: 700;
+    color: var(--clr-accent);
+    font-size: 1rem;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   10. PROJECTS SECTION
+───────────────────────────────────────────────────────────────── */
+.projects__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: var(--sp-md);
+}
+
+/* Project cards have no top padding so the thumb fills edge-to-edge */
+.project-card {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Colour-coded thumbnail area — replace with a real <img> later */
+.project-card__thumb {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    border-bottom: 1px solid var(--clr-border);
+    transition: filter var(--ease);
+}
+
+/* Four colour variants for the four project thumbs */
+.project-card__thumb--blue   { background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(14, 165, 233, 0.20)); }
+.project-card__thumb--teal   { background: linear-gradient(135deg, rgba(15, 118, 110, 0.35), rgba(20, 184, 166, 0.20)); }
+.project-card__thumb--purple { background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(99, 102, 241, 0.20)); }
+.project-card__thumb--amber  { background: linear-gradient(135deg, rgba(180, 83,  9, 0.35),  rgba(245, 158, 11, 0.20)); }
+
+.project-card:hover .project-card__thumb {
+    filter: brightness(1.15);
+}
+
+/* Large decorative character in the thumbnail */
+.project-card__thumb-icon {
+    font-size: 3rem;
+    opacity: 0.5;
+    font-family: var(--font-head);
+    user-select: none;
+}
+
+.project-card__body {
+    padding: var(--sp-md) var(--sp-lg);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.project-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    margin-bottom: var(--sp-sm);
+}
+
+.project-card__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--clr-text);
+    margin-bottom: var(--sp-xs);
+}
+
+.project-card__desc {
+    font-size: 0.9rem;
+    color: var(--clr-muted);
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: var(--sp-md);
+}
+
+/* Footer link sits at the bottom of the card regardless of desc length */
+.project-card__footer {
+    margin-top: auto;
+    padding-top: var(--sp-sm);
+    border-top: 1px solid var(--clr-border);
+}
+
+.project-link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--clr-accent);
+    transition: letter-spacing var(--ease), color var(--ease);
+}
+
+.project-link:hover {
+    letter-spacing: 0.03em;
+    color: var(--clr-accent-2);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   11. SKILLS SECTION
+───────────────────────────────────────────────────────────────── */
+.skills__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--sp-md);
+}
+
+.skills-card__title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--clr-muted);
+    margin-bottom: var(--sp-md);
+    /* A short horizontal rule under the heading — pure CSS */
+    padding-bottom: var(--sp-sm);
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.skills-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   12. EXPERIENCE SECTION
+───────────────────────────────────────────────────────────────── */
+.experience-card {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+}
+
+/* The bold left accent bar — a visual anchor for the card */
+.experience-card__bar {
+    width: 4px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, var(--clr-accent), var(--clr-accent-2));
+    border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+.experience-card__content {
+    padding: var(--sp-lg);
+    flex: 1;
+}
+
+.experience-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--sp-sm);
+    margin-bottom: var(--sp-md);
+}
+
+.experience-card__title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--clr-text);
+    margin-bottom: 4px;
+}
+
+.experience-card__org {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--clr-accent);
+}
+
+/* Small pill-shaped "Internship" label */
+.experience-card__badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--clr-accent);
+    border: 1px solid rgba(79, 157, 255, 0.30);
+    background: rgba(79, 157, 255, 0.08);
+    border-radius: var(--radius-pill);
+    padding: 0.2rem 0.7rem;
+    white-space: nowrap;
+}
+
+.experience-card__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.experience-card__list li {
+    position: relative;
+    padding-left: 1.4rem;
+    font-size: 0.93rem;
+    color: var(--clr-muted);
+    line-height: 1.6;
+}
+
+/* Accent dash bullet — no extra HTML needed */
+.experience-card__list li::before {
+    content: "—";
+    position: absolute;
+    left: 0;
+    color: var(--clr-accent);
+    font-weight: 700;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   13. CONTACT SECTION
+───────────────────────────────────────────────────────────────── */
+.contact__body {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--sp-xl);
+}
+
+.contact__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-lg);
+}
+
+/* Each contact row: icon + label/value stacked vertically */
+.contact__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-md);
+}
+
+.contact__icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    background: rgba(79, 157, 255, 0.10);
+    border: 1px solid rgba(79, 157, 255, 0.20);
+    color: var(--clr-accent);
+}
+
+.contact__icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.contact__item-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--clr-muted);
+    margin-bottom: 2px;
+}
+
+.contact__item-value {
+    font-size: 1rem;
+    color: var(--clr-text);
+    transition: color var(--ease);
+}
+
+a.contact__item-value:hover {
+    color: var(--clr-accent);
+}
+
+/* Social link buttons in a row */
+.contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-sm);
+    align-items: flex-start;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   14. FOOTER
+───────────────────────────────────────────────────────────────── */
+.footer {
+    text-align: center;
+    padding: var(--sp-lg) var(--sp-lg);
+    border-top: 1px solid var(--clr-border);
+    color: var(--clr-muted);
+}
+
+.footer__name {
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+}
+
+.footer__name strong {
+    color: var(--clr-text);
+    font-weight: 600;
+}
+
+.footer__copy {
+    font-size: 0.8rem;
+    color: rgba(136, 153, 180, 0.60);
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   15. RESPONSIVE — TABLET (≤ 900px)
+───────────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+
+    /* Hamburger: show the toggle label, hide the inline nav */
+    .navbar__toggle-label {
+        display: flex;
+    }
+
+    /* Nav panel becomes a dropdown below the navbar */
+    .navbar__nav {
+        position: absolute;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        background: rgba(7, 17, 30, 0.97);
+        border-bottom: 1px solid var(--clr-border);
+        max-height: 0;
+        overflow: hidden;
+        /* Animate the panel open smoothly */
+        transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* When the checkbox is checked, the sibling nav expands.
+       The ~ general sibling combinator reaches across the DOM to
+       the .navbar__nav even though it's not a direct sibling of
+       the input (they share the same parent). */
+    .navbar__toggle-input:checked ~ .navbar__nav {
+        max-height: 420px;
+    }
+
+    .navbar__list {
+        flex-direction: column;
+        padding: var(--sp-md) var(--sp-lg);
+        gap: var(--sp-sm);
+    }
+
+    /* Hero becomes single column */
+    .hero__container {
+        flex-direction: column-reverse;  /* card appears above text on mobile */
+        text-align: center;
+        gap: var(--sp-xl);
+    }
+
+    .hero__left { max-width: 600px; margin: 0 auto; }
+
+    .hero__actions,
+    .hero__socials {
+        justify-content: center;
+    }
+
+    .hero__tagline { max-width: 100%; }
+
+    /* Shrink the profile card */
+    .profile-card {
+        width: 280px;
+        height: 340px;
+    }
+
+    /* Sections lose some side padding on tablet */
+    .section {
+        padding: var(--sp-xl) var(--sp-md);
+    }
+
+    .contact__body {
+        flex-direction: column;
+    }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   16. RESPONSIVE — MOBILE (≤ 520px)
+───────────────────────────────────────────────────────────────── */
+@media (max-width: 520px) {
+
+    .hero__name {
+        font-size: 2.2rem;
+    }
+
+    .hero__actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero__actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .profile-card {
+        width: 240px;
+        height: 290px;
+    }
+
+    .about__stats {
+        gap: var(--sp-lg);
+    }
+
+    .section__title {
+        font-size: 1.6rem;
+    }
+
+    .education__grid,
+    .projects__grid,
+    .skills__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-card__header {
+        flex-direction: column;
+    }
+}
+
+
+/* ─────────────────────────────────────────────────────────────────
+   17. ACCESSIBILITY & REDUCED MOTION
+   Users who have "Reduce Motion" turned on in their OS settings
+   should not see large or distracting animations. We respect that
+   preference with the prefers-reduced-motion media query.
+───────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
